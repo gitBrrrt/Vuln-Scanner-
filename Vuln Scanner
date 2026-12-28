@@ -1,5 +1,5 @@
 -- ============================================================
--- VULN SCANNER v6 — Авто-перехват + усиленный анализ
+-- VULN SCANNER v8 — Компактный
 -- ============================================================
 
 local Players = game:GetService("Players")
@@ -16,11 +16,11 @@ gui.ResetOnSpawn = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = CoreGui
 
--- ==== Главное окно ====
+-- ==== Главное окно (компактное) ====
 local main = Instance.new("Frame")
-main.Size = UDim2.new(0, 400, 0, 400)
-main.Position = UDim2.new(0.5, -200, 0.5, -200)
-main.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+main.Size = UDim2.new(0, 340, 0, 300)
+main.Position = UDim2.new(0.5, -170, 0.5, -150)
+main.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
 main.BorderSizePixel = 0
 main.Active = true
 main.Draggable = true
@@ -30,9 +30,10 @@ local mainCorner = Instance.new("UICorner")
 mainCorner.CornerRadius = UDim.new(0, 8)
 mainCorner.Parent = main
 
+-- ==== Заголовок ====
 local title = Instance.new("Frame")
-title.Size = UDim2.new(1, 0, 0, 30)
-title.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+title.Size = UDim2.new(1, 0, 0, 26)
+title.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
 title.BorderSizePixel = 0
 title.Parent = main
 
@@ -41,38 +42,23 @@ titleCorner.CornerRadius = UDim.new(0, 8)
 titleCorner.Parent = title
 
 local titleLabel = Instance.new("TextLabel")
-titleLabel.Size = UDim2.new(1, -60, 1, 0)
-titleLabel.Position = UDim2.new(0, 8, 0, 0)
+titleLabel.Size = UDim2.new(1, -40, 1, 0)
+titleLabel.Position = UDim2.new(0, 6, 0, 0)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Text = "🔍 Vuln Scanner v6 — Авто-перехват"
-titleLabel.TextColor3 = Color3.fromRGB(220, 220, 230)
-titleLabel.TextSize = 12
+titleLabel.Text = "🔥 Vuln Scanner v8"
+titleLabel.TextColor3 = Color3.fromRGB(255, 220, 100)
+titleLabel.TextSize = 11
 titleLabel.Font = Enum.Font.GothamBold
 titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 titleLabel.Parent = title
 
-local minimizeBtn = Instance.new("TextButton")
-minimizeBtn.Size = UDim2.new(0, 26, 0, 26)
-minimizeBtn.Position = UDim2.new(1, -56, 0, 2)
-minimizeBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
-minimizeBtn.Text = "—"
-minimizeBtn.TextColor3 = Color3.fromRGB(200, 200, 210)
-minimizeBtn.TextSize = 16
-minimizeBtn.Font = Enum.Font.GothamBold
-minimizeBtn.BorderSizePixel = 0
-minimizeBtn.Parent = title
-
-local minCorner = Instance.new("UICorner")
-minCorner.CornerRadius = UDim.new(0, 4)
-minCorner.Parent = minimizeBtn
-
 local closeBtn = Instance.new("TextButton")
-closeBtn.Size = UDim2.new(0, 26, 0, 26)
-closeBtn.Position = UDim2.new(1, -28, 0, 2)
+closeBtn.Size = UDim2.new(0, 22, 0, 22)
+closeBtn.Position = UDim2.new(1, -24, 0, 2)
 closeBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
 closeBtn.Text = "×"
 closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-closeBtn.TextSize = 18
+closeBtn.TextSize = 14
 closeBtn.Font = Enum.Font.GothamBold
 closeBtn.BorderSizePixel = 0
 closeBtn.Parent = title
@@ -81,134 +67,227 @@ local closeCorner = Instance.new("UICorner")
 closeCorner.CornerRadius = UDim.new(0, 4)
 closeCorner.Parent = closeBtn
 
+-- ==== Вкладки ====
+local tabsFrame = Instance.new("Frame")
+tabsFrame.Size = UDim2.new(1, -12, 0, 22)
+tabsFrame.Position = UDim2.new(0, 6, 0, 30)
+tabsFrame.BackgroundTransparency = 1
+tabsFrame.Parent = main
+
+local tabVulns = Instance.new("TextButton")
+tabVulns.Size = UDim2.new(0, 80, 1, 0)
+tabVulns.Position = UDim2.new(0, 0, 0, 0)
+tabVulns.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
+tabVulns.Text = "🔥 Уязв."
+tabVulns.TextColor3 = Color3.fromRGB(255, 255, 255)
+tabVulns.TextSize = 9
+tabVulns.Font = Enum.Font.GothamBold
+tabVulns.BorderSizePixel = 0
+tabVulns.Parent = tabsFrame
+
+local tabVulnsCorner = Instance.new("UICorner")
+tabVulnsCorner.CornerRadius = UDim.new(0, 4)
+tabVulnsCorner.Parent = tabVulns
+
+local tabHistory = Instance.new("TextButton")
+tabHistory.Size = UDim2.new(0, 80, 1, 0)
+tabHistory.Position = UDim2.new(0, 84, 0, 0)
+tabHistory.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+tabHistory.Text = "📜 Ист."
+tabHistory.TextColor3 = Color3.fromRGB(220, 220, 230)
+tabHistory.TextSize = 9
+tabHistory.Font = Enum.Font.GothamBold
+tabHistory.BorderSizePixel = 0
+tabHistory.Parent = tabsFrame
+
+local tabHistoryCorner = Instance.new("UICorner")
+tabHistoryCorner.CornerRadius = UDim.new(0, 4)
+tabHistoryCorner.Parent = tabHistory
+
+local tabBypass = Instance.new("TextButton")
+tabBypass.Size = UDim2.new(0, 80, 1, 0)
+tabBypass.Position = UDim2.new(0, 168, 0, 0)
+tabBypass.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+tabBypass.Text = "🛡️ Обх."
+tabBypass.TextColor3 = Color3.fromRGB(220, 220, 230)
+tabBypass.TextSize = 9
+tabBypass.Font = Enum.Font.GothamBold
+tabBypass.BorderSizePixel = 0
+tabBypass.Parent = tabsFrame
+
+local tabBypassCorner = Instance.new("UICorner")
+tabBypassCorner.CornerRadius = UDim.new(0, 4)
+tabBypassCorner.Parent = tabBypass
+
+-- ==== Контент: Уязвимости ====
+local vulnContent = Instance.new("Frame")
+vulnContent.Size = UDim2.new(1, -12, 1, -80)
+vulnContent.Position = UDim2.new(0, 6, 0, 56)
+vulnContent.BackgroundTransparency = 1
+vulnContent.Parent = main
+
 local searchBox = Instance.new("TextBox")
-searchBox.Size = UDim2.new(1, -16, 0, 26)
-searchBox.Position = UDim2.new(0, 8, 0, 36)
-searchBox.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+searchBox.Size = UDim2.new(1, 0, 0, 22)
+searchBox.Position = UDim2.new(0, 0, 0, 0)
+searchBox.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
 searchBox.PlaceholderText = "Поиск..."
 searchBox.Text = ""
 searchBox.TextColor3 = Color3.fromRGB(220, 220, 230)
 searchBox.PlaceholderColor3 = Color3.fromRGB(120, 120, 130)
-searchBox.TextSize = 12
+searchBox.TextSize = 10
 searchBox.Font = Enum.Font.Gotham
 searchBox.BorderSizePixel = 0
-searchBox.Parent = main
+searchBox.Parent = vulnContent
 
 local searchCorner = Instance.new("UICorner")
 searchCorner.CornerRadius = UDim.new(0, 4)
 searchCorner.Parent = searchBox
 
 local scanBtn = Instance.new("TextButton")
-scanBtn.Size = UDim2.new(0, 80, 0, 24)
-scanBtn.Position = UDim2.new(0, 8, 0, 68)
+scanBtn.Size = UDim2.new(0, 70, 0, 22)
+scanBtn.Position = UDim2.new(0, 0, 0, 26)
 scanBtn.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
 scanBtn.Text = "🔄 Скан"
 scanBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-scanBtn.TextSize = 11
+scanBtn.TextSize = 10
 scanBtn.Font = Enum.Font.GothamBold
 scanBtn.BorderSizePixel = 0
-scanBtn.Parent = main
+scanBtn.Parent = vulnContent
 
 local scanCorner = Instance.new("UICorner")
 scanCorner.CornerRadius = UDim.new(0, 4)
 scanCorner.Parent = scanBtn
 
-local stopBtn = Instance.new("TextButton")
-stopBtn.Size = UDim2.new(0, 50, 0, 24)
-stopBtn.Position = UDim2.new(0, 92, 0, 68)
-stopBtn.BackgroundColor3 = Color3.fromRGB(180, 60, 60)
-stopBtn.Text = "⏹"
-stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-stopBtn.TextSize = 11
-stopBtn.Font = Enum.Font.GothamBold
-stopBtn.BorderSizePixel = 0
-stopBtn.Visible = false
-stopBtn.Parent = main
-
-local stopCorner = Instance.new("UICorner")
-stopCorner.CornerRadius = UDim.new(0, 4)
-stopCorner.Parent = stopBtn
-
-local hookAllBtn = Instance.new("TextButton")
-hookAllBtn.Size = UDim2.new(0, 100, 0, 24)
-hookAllBtn.Position = UDim2.new(0, 146, 0, 68)
-hookAllBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
-hookAllBtn.Text = "🎣 Перехват"
-hookAllBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-hookAllBtn.TextSize = 11
-hookAllBtn.Font = Enum.Font.GothamBold
-hookAllBtn.BorderSizePixel = 0
-hookAllBtn.Parent = main
-
-local hookAllCorner = Instance.new("UICorner")
-hookAllCorner.CornerRadius = UDim.new(0, 4)
-hookAllCorner.Parent = hookAllBtn
-
-local filterBtn = Instance.new("TextButton")
-filterBtn.Size = UDim2.new(0, 80, 0, 24)
-filterBtn.Position = UDim2.new(0, 250, 0, 68)
-filterBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
-filterBtn.Text = "✅ Уязв."
-filterBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-filterBtn.TextSize = 11
-filterBtn.Font = Enum.Font.GothamBold
-filterBtn.BorderSizePixel = 0
-filterBtn.Parent = main
-
-local filterCorner = Instance.new("UICorner")
-filterCorner.CornerRadius = UDim.new(0, 4)
-filterCorner.Parent = filterBtn
-
 local copyAllBtn = Instance.new("TextButton")
-copyAllBtn.Size = UDim2.new(0, 50, 0, 24)
-copyAllBtn.Position = UDim2.new(1, -58, 0, 68)
+copyAllBtn.Size = UDim2.new(0, 70, 0, 22)
+copyAllBtn.Position = UDim2.new(0, 74, 0, 26)
 copyAllBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
-copyAllBtn.Text = "📋"
+copyAllBtn.Text = "📋 Копир."
 copyAllBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-copyAllBtn.TextSize = 12
+copyAllBtn.TextSize = 10
 copyAllBtn.Font = Enum.Font.GothamBold
 copyAllBtn.BorderSizePixel = 0
-copyAllBtn.Parent = main
+copyAllBtn.Parent = vulnContent
 
 local copyAllCorner = Instance.new("UICorner")
 copyAllCorner.CornerRadius = UDim.new(0, 4)
 copyAllCorner.Parent = copyAllBtn
 
 local counter = Instance.new("TextLabel")
-counter.Size = UDim2.new(1, -16, 0, 18)
-counter.Position = UDim2.new(0, 8, 0, 96)
+counter.Size = UDim2.new(1, -150, 0, 22)
+counter.Position = UDim2.new(0, 148, 0, 26)
 counter.BackgroundTransparency = 1
 counter.Text = "Готово"
 counter.TextColor3 = Color3.fromRGB(150, 200, 150)
-counter.TextSize = 10
+counter.TextSize = 9
 counter.Font = Enum.Font.Gotham
 counter.TextXAlignment = Enum.TextXAlignment.Left
-counter.Parent = main
+counter.Parent = vulnContent
 
-local scroll = Instance.new("ScrollingFrame")
-scroll.Size = UDim2.new(1, -16, 1, -120)
-scroll.Position = UDim2.new(0, 8, 0, 116)
-scroll.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
-scroll.BorderSizePixel = 0
-scroll.ScrollBarThickness = 5
-scroll.ScrollBarImageColor3 = Color3.fromRGB(80, 80, 100)
-scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-scroll.Parent = main
+local vulnScroll = Instance.new("ScrollingFrame")
+vulnScroll.Size = UDim2.new(1, 0, 1, -52)
+vulnScroll.Position = UDim2.new(0, 0, 0, 52)
+vulnScroll.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+vulnScroll.BorderSizePixel = 0
+vulnScroll.ScrollBarThickness = 4
+vulnScroll.ScrollBarImageColor3 = Color3.fromRGB(80, 80, 100)
+vulnScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+vulnScroll.Parent = vulnContent
 
-local scrollCorner = Instance.new("UICorner")
-scrollCorner.CornerRadius = UDim.new(0, 4)
-scrollCorner.Parent = scroll
+local vulnScrollCorner = Instance.new("UICorner")
+vulnScrollCorner.CornerRadius = UDim.new(0, 4)
+vulnScrollCorner.Parent = vulnScroll
 
-local listLayout = Instance.new("UIListLayout")
-listLayout.Padding = UDim.new(0, 3)
-listLayout.SortOrder = Enum.SortOrder.LayoutOrder
-listLayout.Parent = scroll
+local vulnLayout = Instance.new("UIListLayout")
+vulnLayout.Padding = UDim.new(0, 2)
+vulnLayout.SortOrder = Enum.SortOrder.LayoutOrder
+vulnLayout.Parent = vulnScroll
 
--- ==== Окно уязвимости ====
+-- ==== Контент: История ====
+local historyContent = Instance.new("Frame")
+historyContent.Size = UDim2.new(1, -12, 1, -80)
+historyContent.Position = UDim2.new(0, 6, 0, 56)
+historyContent.BackgroundTransparency = 1
+historyContent.Visible = false
+historyContent.Parent = main
+
+local historyScroll = Instance.new("ScrollingFrame")
+historyScroll.Size = UDim2.new(1, 0, 1, -24)
+historyScroll.Position = UDim2.new(0, 0, 0, 24)
+historyScroll.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+historyScroll.BorderSizePixel = 0
+historyScroll.ScrollBarThickness = 4
+historyScroll.ScrollBarImageColor3 = Color3.fromRGB(80, 80, 100)
+historyScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+historyScroll.Parent = historyContent
+
+local historyScrollCorner = Instance.new("UICorner")
+historyScrollCorner.CornerRadius = UDim.new(0, 4)
+historyScrollCorner.Parent = historyScroll
+
+local historyLayout = Instance.new("UIListLayout")
+historyLayout.Padding = UDim.new(0, 2)
+historyLayout.SortOrder = Enum.SortOrder.LayoutOrder
+historyLayout.Parent = historyScroll
+
+local historyLabel = Instance.new("TextLabel")
+historyLabel.Size = UDim2.new(1, -80, 0, 22)
+historyLabel.Position = UDim2.new(0, 0, 0, 0)
+historyLabel.BackgroundTransparency = 1
+historyLabel.Text = "📜 История скриптов"
+historyLabel.TextColor3 = Color3.fromRGB(180, 220, 180)
+historyLabel.TextSize = 10
+historyLabel.Font = Enum.Font.Gotham
+historyLabel.TextXAlignment = Enum.TextXAlignment.Left
+historyLabel.Parent = historyContent
+
+local refreshHistoryBtn = Instance.new("TextButton")
+refreshHistoryBtn.Size = UDim2.new(0, 70, 0, 20)
+refreshHistoryBtn.Position = UDim2.new(1, -74, 0, 1)
+refreshHistoryBtn.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
+refreshHistoryBtn.Text = "🔄"
+refreshHistoryBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+refreshHistoryBtn.TextSize = 10
+refreshHistoryBtn.Font = Enum.Font.GothamBold
+refreshHistoryBtn.BorderSizePixel = 0
+refreshHistoryBtn.Parent = historyContent
+
+local refreshHistoryCorner = Instance.new("UICorner")
+refreshHistoryCorner.CornerRadius = UDim.new(0, 4)
+refreshHistoryCorner.Parent = refreshHistoryBtn
+
+-- ==== Контент: Обходы ====
+local bypassContent = Instance.new("Frame")
+bypassContent.Size = UDim2.new(1, -12, 1, -80)
+bypassContent.Position = UDim2.new(0, 6, 0, 56)
+bypassContent.BackgroundTransparency = 1
+bypassContent.Visible = false
+bypassContent.Parent = main
+
+local bypassScroll = Instance.new("ScrollingFrame")
+bypassScroll.Size = UDim2.new(1, 0, 1, 0)
+bypassScroll.Position = UDim2.new(0, 0, 0, 0)
+bypassScroll.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+bypassScroll.BorderSizePixel = 0
+bypassScroll.ScrollBarThickness = 4
+bypassScroll.ScrollBarImageColor3 = Color3.fromRGB(80, 80, 100)
+bypassScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+bypassScroll.Parent = bypassContent
+
+local bypassScrollCorner = Instance.new("UICorner")
+bypassScrollCorner.CornerRadius = UDim.new(0, 4)
+bypassScrollCorner.Parent = bypassScroll
+
+local bypassLayout = Instance.new("UIListLayout")
+bypassLayout.Padding = UDim.new(0, 2)
+bypassLayout.SortOrder = Enum.SortOrder.LayoutOrder
+bypassLayout.Parent = bypassScroll
+
+-- ==== Окно уязвимости (компактное) ====
 local vulnWindow = Instance.new("Frame")
-vulnWindow.Size = UDim2.new(0, 420, 0, 380)
-vulnWindow.Position = UDim2.new(0.5, 220, 0.5, -190)
-vulnWindow.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+vulnWindow.Size = UDim2.new(0, 340, 0, 340)
+vulnWindow.Position = UDim2.new(0.5, 180, 0.5, -170)
+vulnWindow.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
 vulnWindow.BorderSizePixel = 0
 vulnWindow.Active = true
 vulnWindow.Draggable = true
@@ -220,8 +299,8 @@ vwCorner.CornerRadius = UDim.new(0, 8)
 vwCorner.Parent = vulnWindow
 
 local vwTitle = Instance.new("Frame")
-vwTitle.Size = UDim2.new(1, 0, 0, 30)
-vwTitle.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+vwTitle.Size = UDim2.new(1, 0, 0, 26)
+vwTitle.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
 vwTitle.BorderSizePixel = 0
 vwTitle.Parent = vulnWindow
 
@@ -231,22 +310,22 @@ vwTitleCorner.Parent = vwTitle
 
 local vwTitleLabel = Instance.new("TextLabel")
 vwTitleLabel.Size = UDim2.new(1, -40, 1, 0)
-vwTitleLabel.Position = UDim2.new(0, 8, 0, 0)
+vwTitleLabel.Position = UDim2.new(0, 6, 0, 0)
 vwTitleLabel.BackgroundTransparency = 1
-vwTitleLabel.Text = "⚠️ Уязвимость"
+vwTitleLabel.Text = "🔥 Анализ"
 vwTitleLabel.TextColor3 = Color3.fromRGB(255, 220, 100)
-vwTitleLabel.TextSize = 12
+vwTitleLabel.TextSize = 11
 vwTitleLabel.Font = Enum.Font.GothamBold
 vwTitleLabel.TextXAlignment = Enum.TextXAlignment.Left
 vwTitleLabel.Parent = vwTitle
 
 local vwCloseBtn = Instance.new("TextButton")
-vwCloseBtn.Size = UDim2.new(0, 26, 0, 26)
-vwCloseBtn.Position = UDim2.new(1, -28, 0, 2)
+vwCloseBtn.Size = UDim2.new(0, 22, 0, 22)
+vwCloseBtn.Position = UDim2.new(1, -24, 0, 2)
 vwCloseBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
 vwCloseBtn.Text = "×"
 vwCloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-vwCloseBtn.TextSize = 18
+vwCloseBtn.TextSize = 14
 vwCloseBtn.Font = Enum.Font.GothamBold
 vwCloseBtn.BorderSizePixel = 0
 vwCloseBtn.Parent = vwTitle
@@ -255,73 +334,95 @@ local vwCloseCorner = Instance.new("UICorner")
 vwCloseCorner.CornerRadius = UDim.new(0, 4)
 vwCloseCorner.Parent = vwCloseBtn
 
-local vwPath = Instance.new("TextLabel")
-vwPath.Size = UDim2.new(1, -16, 0, 36)
-vwPath.Position = UDim2.new(0, 8, 0, 36)
-vwPath.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
-vwPath.Text = ""
-vwPath.TextColor3 = Color3.fromRGB(180, 220, 180)
-vwPath.TextSize = 10
-vwPath.Font = Enum.Font.Code
-vwPath.TextXAlignment = Enum.TextXAlignment.Left
-vwPath.TextYAlignment = Enum.TextYAlignment.Top
-vwPath.TextWrapped = true
-vwPath.Parent = vulnWindow
+local vwInfo = Instance.new("TextLabel")
+vwInfo.Size = UDim2.new(1, -16, 0, 50)
+vwInfo.Position = UDim2.new(0, 8, 0, 32)
+vwInfo.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+vwInfo.Text = ""
+vwInfo.TextColor3 = Color3.fromRGB(180, 220, 180)
+vwInfo.TextSize = 9
+vwInfo.Font = Enum.Font.Code
+vwInfo.TextXAlignment = Enum.TextXAlignment.Left
+vwInfo.TextYAlignment = Enum.TextYAlignment.Top
+vwInfo.TextWrapped = true
+vwInfo.Parent = vulnWindow
 
-local vwPathCorner = Instance.new("UICorner")
-vwPathCorner.CornerRadius = UDim.new(0, 4)
-vwPathCorner.Parent = vwPath
+local vwInfoCorner = Instance.new("UICorner")
+vwInfoCorner.CornerRadius = UDim.new(0, 4)
+vwInfoCorner.Parent = vwInfo
 
-local vwClass = Instance.new("TextLabel")
-vwClass.Size = UDim2.new(1, -16, 0, 18)
-vwClass.Position = UDim2.new(0, 8, 0, 76)
-vwClass.BackgroundTransparency = 1
-vwClass.Text = ""
-vwClass.TextColor3 = Color3.fromRGB(150, 200, 255)
-vwClass.TextSize = 11
-vwClass.Font = Enum.Font.GothamBold
-vwClass.TextXAlignment = Enum.TextXAlignment.Left
-vwClass.Parent = vulnWindow
+local vwAnalysis = Instance.new("TextLabel")
+vwAnalysis.Size = UDim2.new(1, -16, 0, 50)
+vwAnalysis.Position = UDim2.new(0, 8, 0, 86)
+vwAnalysis.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
+vwAnalysis.Text = ""
+vwAnalysis.TextColor3 = Color3.fromRGB(255, 220, 100)
+vwAnalysis.TextSize = 9
+vwAnalysis.Font = Enum.Font.Gotham
+vwAnalysis.TextXAlignment = Enum.TextXAlignment.Left
+vwAnalysis.TextYAlignment = Enum.TextYAlignment.Top
+vwAnalysis.TextWrapped = true
+vwAnalysis.Parent = vulnWindow
 
-local vwArgsBox = Instance.new("TextBox")
-vwArgsBox.Size = UDim2.new(1, -16, 0, 24)
-vwArgsBox.Position = UDim2.new(0, 8, 0, 98)
-vwArgsBox.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
-vwArgsBox.PlaceholderText = "Аргументы (напр: 100, true)"
-vwArgsBox.Text = ""
-vwArgsBox.TextColor3 = Color3.fromRGB(220, 220, 230)
-vwArgsBox.PlaceholderColor3 = Color3.fromRGB(120, 120, 130)
-vwArgsBox.TextSize = 10
-vwArgsBox.Font = Enum.Font.Code
-vwArgsBox.BorderSizePixel = 0
-vwArgsBox.Parent = vulnWindow
+local vwAnalysisCorner = Instance.new("UICorner")
+vwAnalysisCorner.CornerRadius = UDim.new(0, 4)
+vwAnalysisCorner.Parent = vwAnalysis
 
-local vwArgsCorner = Instance.new("UICorner")
-vwArgsCorner.CornerRadius = UDim.new(0, 4)
-vwArgsCorner.Parent = vwArgsBox
+local vwCode = Instance.new("TextBox")
+vwCode.Size = UDim2.new(1, -16, 1, -190)
+vwCode.Position = UDim2.new(0, 8, 0, 140)
+vwCode.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+vwCode.Text = ""
+vwCode.TextColor3 = Color3.fromRGB(150, 255, 180)
+vwCode.TextSize = 9
+vwCode.Font = Enum.Font.Code
+vwCode.TextXAlignment = Enum.TextXAlignment.Left
+vwCode.TextYAlignment = Enum.TextYAlignment.Top
+vwCode.MultiLine = true
+vwCode.ClearTextOnFocus = false
+vwCode.Parent = vulnWindow
 
-local vwCallBtn = Instance.new("TextButton")
-vwCallBtn.Size = UDim2.new(0, 90, 0, 24)
-vwCallBtn.Position = UDim2.new(0, 8, 0, 128)
-vwCallBtn.BackgroundColor3 = Color3.fromRGB(60, 180, 100)
-vwCallBtn.Text = "▶ Вызвать"
-vwCallBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-vwCallBtn.TextSize = 11
-vwCallBtn.Font = Enum.Font.GothamBold
-vwCallBtn.BorderSizePixel = 0
-vwCallBtn.Parent = vulnWindow
+local vwCodeCorner = Instance.new("UICorner")
+vwCodeCorner.CornerRadius = UDim.new(0, 4)
+vwCodeCorner.Parent = vwCode
 
-local vwCallCorner = Instance.new("UICorner")
-vwCallCorner.CornerRadius = UDim.new(0, 4)
-vwCallCorner.Parent = vwCallBtn
+local vwCopyCodeBtn = Instance.new("TextButton")
+vwCopyCodeBtn.Size = UDim2.new(0, 90, 0, 22)
+vwCopyCodeBtn.Position = UDim2.new(0, 8, 1, -28)
+vwCopyCodeBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
+vwCopyCodeBtn.Text = "📋 Копир."
+vwCopyCodeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+vwCopyCodeBtn.TextSize = 10
+vwCopyCodeBtn.Font = Enum.Font.GothamBold
+vwCopyCodeBtn.BorderSizePixel = 0
+vwCopyCodeBtn.Parent = vulnWindow
+
+local vwCopyCodeCorner = Instance.new("UICorner")
+vwCopyCodeCorner.CornerRadius = UDim.new(0, 4)
+vwCopyCodeCorner.Parent = vwCopyCodeBtn
+
+local vwExecBtn = Instance.new("TextButton")
+vwExecBtn.Size = UDim2.new(0, 90, 0, 22)
+vwExecBtn.Position = UDim2.new(0, 102, 1, -28)
+vwExecBtn.BackgroundColor3 = Color3.fromRGB(60, 180, 100)
+vwExecBtn.Text = "▶ Вып."
+vwExecBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+vwExecBtn.TextSize = 10
+vwExecBtn.Font = Enum.Font.GothamBold
+vwExecBtn.BorderSizePixel = 0
+vwExecBtn.Parent = vulnWindow
+
+local vwExecCorner = Instance.new("UICorner")
+vwExecCorner.CornerRadius = UDim.new(0, 4)
+vwExecCorner.Parent = vwExecBtn
 
 local vwHookBtn = Instance.new("TextButton")
-vwHookBtn.Size = UDim2.new(0, 90, 0, 24)
-vwHookBtn.Position = UDim2.new(0, 102, 0, 128)
+vwHookBtn.Size = UDim2.new(0, 90, 0, 22)
+vwHookBtn.Position = UDim2.new(0, 196, 1, -28)
 vwHookBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
-vwHookBtn.Text = "🎣 Перехват"
+vwHookBtn.Text = "🎣 Перехв."
 vwHookBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-vwHookBtn.TextSize = 11
+vwHookBtn.TextSize = 10
 vwHookBtn.Font = Enum.Font.GothamBold
 vwHookBtn.BorderSizePixel = 0
 vwHookBtn.Parent = vulnWindow
@@ -330,64 +431,13 @@ local vwHookCorner = Instance.new("UICorner")
 vwHookCorner.CornerRadius = UDim.new(0, 4)
 vwHookCorner.Parent = vwHookBtn
 
-local vwCopyBtn = Instance.new("TextButton")
-vwCopyBtn.Size = UDim2.new(0, 90, 0, 24)
-vwCopyBtn.Position = UDim2.new(0, 196, 0, 128)
-vwCopyBtn.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
-vwCopyBtn.Text = "📋 Копир."
-vwCopyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-vwCopyBtn.TextSize = 11
-vwCopyBtn.Font = Enum.Font.GothamBold
-vwCopyBtn.BorderSizePixel = 0
-vwCopyBtn.Parent = vulnWindow
-
-local vwCopyCorner = Instance.new("UICorner")
-vwCopyCorner.CornerRadius = UDim.new(0, 4)
-vwCopyCorner.Parent = vwCopyBtn
-
-local vwLog = Instance.new("ScrollingFrame")
-vwLog.Size = UDim2.new(1, -16, 1, -168)
-vwLog.Position = UDim2.new(0, 8, 0, 158)
-vwLog.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
-vwLog.BorderSizePixel = 0
-vwLog.ScrollBarThickness = 5
-vwLog.ScrollBarImageColor3 = Color3.fromRGB(80, 80, 100)
-vwLog.CanvasSize = UDim2.new(0, 0, 0, 0)
-vwLog.Parent = vulnWindow
-
-local vwLogCorner = Instance.new("UICorner")
-vwLogCorner.CornerRadius = UDim.new(0, 4)
-vwLogCorner.Parent = vwLog
-
-local vwLogLayout = Instance.new("UIListLayout")
-vwLogLayout.Padding = UDim.new(0, 2)
-vwLogLayout.SortOrder = Enum.SortOrder.LayoutOrder
-vwLogLayout.Parent = vwLog
-
-local function addVwLog(text, color)
-    local label = Instance.new("TextLabel")
-    label.Size = UDim2.new(1, -8, 0, 18)
-    label.BackgroundTransparency = 1
-    label.Text = text
-    label.TextColor3 = color or Color3.fromRGB(180, 220, 180)
-    label.TextSize = 10
-    label.Font = Enum.Font.Code
-    label.TextXAlignment = Enum.TextXAlignment.Left
-    label.TextWrapped = true
-    label.Parent = vwLog
-    vwLog.CanvasSize = UDim2.new(0, 0, 0, #vwLog:GetChildren() * 20)
-    return label
-end
-
 -- ==== Состояние ====
 local foundVulns = {}
 local isScanning = false
 local stopRequested = false
-local onlyVulns = true
-local MAX_ITEMS = 1000
 local currentVuln = nil
 local hookedEvents = {}
-local hookAllMode = false
+local scriptHistory = {}
 
 -- ==== Классы ====
 local targetClasses = {
@@ -413,13 +463,13 @@ local excludePaths = {
     "Camera",
     "Humanoid",
     "Character",
+    "StarterGui",
 }
 
--- ==== Ключевые слова ====
-local vulnKeywords = {
+-- ==== Сильные ключевые слова ====
+local strongKeywords = {
     "give", "grant", "award", "reward", "drop", "spawn",
     "item", "tool", "weapon", "gun", "sword", "armor",
-    "equip", "inventory", "backpack", "hotbar",
     "buy", "purchase", "shop", "store", "money", "coin",
     "gem", "credit", "cash", "gold", "balance", "currency",
     "admin", "command", "cmd", "kick", "ban", "mute",
@@ -427,18 +477,19 @@ local vulnKeywords = {
     "attack", "damage", "hit", "kill", "die", "hurt",
     "health", "heal", "revive", "respawn", "shield",
     "teleport", "tp", "speed", "jump", "fly", "noclip",
-    "walk", "run", "velocity", "position", "cframe",
     "trade", "sell", "offer", "transfer", "send",
-    "emote", "dance", "wave", "pose", "expression",
-    "vote", "report", "bug", "exploit", "hack", "cheat",
     "unlock", "claim", "redeem", "code", "promo",
     "level", "xp", "exp", "rank", "upgrade", "boost",
-    "event", "reward", "award", "gift", "present",
+    "boss", "morph", "ui", "event", "reward", "award",
+    "gift", "present", "loot", "chest", "crate", "spin",
+    "roll", "summon", "pet", "egg", "hatch", "evolve",
+    "skill", "ability", "power", "mana", "energy",
+    "quest", "mission", "task", "achievement",
 }
 
-local function isSuspicious(name)
+local function isStrong(name)
     local lower = name:lower()
-    for _, kw in ipairs(vulnKeywords) do
+    for _, kw in ipairs(strongKeywords) do
         if lower:find(kw, 1, true) then
             return true
         end
@@ -472,7 +523,7 @@ local function notify(msg)
     end)
 end
 
--- ==== Перехват одного события ====
+-- ==== Перехват ====
 local function hookEvent(vuln)
     if hookedEvents[vuln.obj] then return end
     local obj = vuln.obj
@@ -487,7 +538,7 @@ local function hookEvent(vuln)
                 argStr = argStr .. tostring(v) .. (i < #args and ", " or "")
             end
             if currentVuln and currentVuln.obj == obj then
-                addVwLog("📡 FireServer(" .. argStr .. ")", Color3.fromRGB(255, 220, 100))
+                vwInfo.Text = vwInfo.Text .. "\n📡 FireServer(" .. argStr .. ")"
             end
             return oldFire(self, ...)
         end
@@ -501,7 +552,7 @@ local function hookEvent(vuln)
                 argStr = argStr .. tostring(v) .. (i < #args and ", " or "")
             end
             if currentVuln and currentVuln.obj == obj then
-                addVwLog("📡 InvokeServer(" .. argStr .. ")", Color3.fromRGB(255, 220, 100))
+                vwInfo.Text = vwInfo.Text .. "\n📡 InvokeServer(" .. argStr .. ")"
             end
             return oldInvoke(self, ...)
         end
@@ -509,31 +560,60 @@ local function hookEvent(vuln)
     end
 end
 
+-- ==== Анализ уязвимости ====
+local function analyzeVuln(vuln)
+    local analysis = ""
+    local code = ""
+    local lower = vuln.name:lower()
+
+    if lower:find("award") or lower:find("reward") then
+        analysis = "⚠️ Выдача награды. Попробуй FireServer() без аргументов или с суммой."
+        code = "-- Вызов награды\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer()\n-- или: r:FireServer(100)\n-- или: r:FireServer(100, true)"
+    elseif lower:find("teleport") then
+        analysis = "⚠️ Телепорт. Попробуй FireServer(Vector3.new(...))."
+        code = "-- Телепорт\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer(Vector3.new(0, 500, 0))"
+    elseif lower:find("give") or lower:find("item") or lower:find("tool") then
+        analysis = "⚠️ Выдача предмета/тулса. Попробуй FireServer('item_id') или FireServer('item_id', 999)."
+        code = "-- Выдача предмета\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('item_id', 999)"
+    elseif lower:find("admin") or lower:find("command") or lower:find("cmd") then
+        analysis = "⚠️ Админ-команда. Попробуй FireServer('command', 'args')."
+        code = "-- Админ-команда\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('kick', 'Player')"
+    elseif lower:find("boss") then
+        analysis = "⚠️ Событие босса. Попробуй FireServer() или FireServer('spawn')."
+        code = "-- Босс\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('spawn')"
+    elseif lower:find("morph") then
+        analysis = "⚠️ Морф/смена модели. Попробуй FireServer('model_id')."
+        code = "-- Морф\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('model_id')"
+    elseif lower:find("ui") then
+        analysis = "⚠️ UI-событие. Попробуй FireServer('panel_id') или FireServer('toggle', 'admin')."
+        code = "-- UI\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('toggle', 'admin')"
+    else
+        analysis = "⚠️ Универсальный ремоут. Перехвати аргументы и вызови с теми же."
+        code = "-- Универсальный вызов\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\n-- r:FireServer()\n-- r:FireServer(100)\n-- r:FireServer('test')"
+    end
+
+    return analysis, code
+end
+
 -- ==== Открыть окно уязвимости ====
 local function openVulnWindow(vuln)
     currentVuln = vuln
     vulnWindow.Visible = true
-    vwPath.Text = vuln.path
-    vwClass.Text = vuln.class
-    vwArgsBox.Text = ""
-    for _, child in ipairs(vwLog:GetChildren()) do
-        if child:IsA("TextLabel") then child:Destroy() end
-    end
-    addVwLog("🔍 " .. vuln.name, Color3.fromRGB(120, 200, 255))
-    addVwLog("Класс: " .. vuln.class, Color3.fromRGB(180, 220, 180))
-    addVwLog("Путь: " .. vuln.path, Color3.fromRGB(180, 220, 180))
-    addVwLog("Нажми 'Перехват' и активируй действие", Color3.fromRGB(255, 220, 100))
+    vwInfo.Text = "Класс: " .. vuln.class .. "\nПуть: " .. vuln.path
+    local analysis, code = analyzeVuln(vuln)
+    vwAnalysis.Text = analysis
+    vwCode.Text = code
     hookEvent(vuln)
 end
 
 -- ==== Отрисовка строки ====
 local function createRow(vuln, index)
     local row = Instance.new("Frame")
-    row.Size = UDim2.new(1, -8, 0, 28)
+    row.Size = UDim2.new(1, -6, 0, 24)
     row.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
     row.BorderSizePixel = 0
     row.LayoutOrder = index
-    row.Parent = scroll
+    row.Parent = vulnScroll
 
     local rowCorner = Instance.new("UICorner")
     rowCorner.CornerRadius = UDim.new(0, 3)
@@ -548,36 +628,36 @@ local function createRow(vuln, index)
     }
 
     local clsLabel = Instance.new("TextLabel")
-    clsLabel.Size = UDim2.new(0, 75, 1, 0)
+    clsLabel.Size = UDim2.new(0, 60, 1, 0)
     clsLabel.Position = UDim2.new(0, 4, 0, 0)
     clsLabel.BackgroundTransparency = 1
     clsLabel.Text = vuln.class
     clsLabel.TextColor3 = clsColors[vuln.class] or Color3.fromRGB(150, 200, 255)
-    clsLabel.TextSize = 9
+    clsLabel.TextSize = 8
     clsLabel.Font = Enum.Font.GothamBold
     clsLabel.TextXAlignment = Enum.TextXAlignment.Left
     clsLabel.Parent = row
 
-    local mark = vuln.suspicious and "⚠️ " or ""
+    local mark = vuln.strong and "⚠️ " or ""
     local nameLabel = Instance.new("TextLabel")
-    nameLabel.Size = UDim2.new(1, -165, 1, 0)
-    nameLabel.Position = UDim2.new(0, 82, 0, 0)
+    nameLabel.Size = UDim2.new(1, -140, 1, 0)
+    nameLabel.Position = UDim2.new(0, 66, 0, 0)
     nameLabel.BackgroundTransparency = 1
     nameLabel.Text = mark .. vuln.name
-    nameLabel.TextColor3 = vuln.suspicious and Color3.fromRGB(255, 220, 100) or Color3.fromRGB(220, 220, 230)
-    nameLabel.TextSize = 9
+    nameLabel.TextColor3 = vuln.strong and Color3.fromRGB(255, 220, 100) or Color3.fromRGB(220, 220, 230)
+    nameLabel.TextSize = 8
     nameLabel.Font = Enum.Font.Gotham
     nameLabel.TextXAlignment = Enum.TextXAlignment.Left
     nameLabel.TextTruncate = Enum.TextTruncate.AtEnd
     nameLabel.Parent = row
 
     local copyBtn = Instance.new("TextButton")
-    copyBtn.Size = UDim2.new(0, 22, 0, 22)
-    copyBtn.Position = UDim2.new(1, -50, 0, 3)
+    copyBtn.Size = UDim2.new(0, 18, 0, 18)
+    copyBtn.Position = UDim2.new(1, -42, 0, 3)
     copyBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
     copyBtn.Text = "📋"
     copyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    copyBtn.TextSize = 9
+    copyBtn.TextSize = 8
     copyBtn.Font = Enum.Font.GothamBold
     copyBtn.BorderSizePixel = 0
     copyBtn.Parent = row
@@ -587,12 +667,12 @@ local function createRow(vuln, index)
     cbCorner.Parent = copyBtn
 
     local callBtn = Instance.new("TextButton")
-    callBtn.Size = UDim2.new(0, 22, 0, 22)
-    callBtn.Position = UDim2.new(1, -26, 0, 3)
+    callBtn.Size = UDim2.new(0, 18, 0, 18)
+    callBtn.Position = UDim2.new(1, -22, 0, 3)
     callBtn.BackgroundColor3 = Color3.fromRGB(60, 180, 100)
     callBtn.Text = "▶"
     callBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    callBtn.TextSize = 11
+    callBtn.TextSize = 10
     callBtn.Font = Enum.Font.GothamBold
     callBtn.BorderSizePixel = 0
     callBtn.Parent = row
@@ -619,14 +699,13 @@ local function scanGame()
     isScanning = true
     stopRequested = false
     scanBtn.Visible = false
-    stopBtn.Visible = true
     counter.Text = "Сканирую..."
 
-    for _, item in ipairs(scroll:GetChildren()) do
+    for _, item in ipairs(vulnScroll:GetChildren()) do
         if item:IsA("Frame") then item:Destroy() end
     end
     foundVulns = {}
-    scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    vulnScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 
     local allDesc = game:GetDescendants()
     local total = #allDesc
@@ -641,16 +720,16 @@ local function scanGame()
             local obj = allDesc[i]
             if targetClasses[obj.ClassName] then
                 local path = obj:GetFullName()
-                local suspicious = isSuspicious(obj.Name)
+                local strong = isStrong(obj.Name)
                 local excluded = isExcluded(path)
 
-                if not onlyVulns or (suspicious and not excluded) then
+                if strong and not excluded then
                     table.insert(foundVulns, {
                         obj = obj,
                         class = obj.ClassName,
                         name = obj.Name,
                         path = path,
-                        suspicious = suspicious,
+                        strong = strong,
                     })
                 end
             end
@@ -662,19 +741,9 @@ local function scanGame()
         batchStart = batchEnd + 1
     end
 
-    table.sort(foundVulns, function(a, b)
-        if a.suspicious ~= b.suspicious then
-            return a.suspicious
-        end
-        if a.class == b.class then
-            return a.name < b.name
-        end
-        return a.class < b.class
-    end)
-
     local RENDER_BATCH = 30
     local rendered = 0
-    local totalFound = math.min(#foundVulns, MAX_ITEMS)
+    local totalFound = math.min(#foundVulns, 500)
 
     while rendered < totalFound and not stopRequested do
         local endIdx = math.min(rendered + RENDER_BATCH, totalFound)
@@ -682,56 +751,18 @@ local function scanGame()
             createRow(foundVulns[i], i)
         end
         rendered = endIdx
-        scroll.CanvasSize = UDim2.new(0, 0, 0, rendered * 31)
+        vulnScroll.CanvasSize = UDim2.new(0, 0, 0, rendered * 27)
         counter.Text = string.format("%d/%d", rendered, totalFound)
         RunService.RenderStepped:Wait()
     end
 
-    if hookAllMode then
-        for _, v in ipairs(foundVulns) do
-            hookEvent(v)
-        end
-    end
-
-    if #foundVulns > MAX_ITEMS then
-        counter.Text = string.format("%d (показ. %d)", #foundVulns, MAX_ITEMS)
-    else
-        counter.Text = "Найдено: " .. #foundVulns
-    end
-
+    counter.Text = "Найдено: " .. #foundVulns
     isScanning = false
     scanBtn.Visible = true
-    stopBtn.Visible = false
 end
 
 -- ==== Кнопки ====
 scanBtn.MouseButton1Click:Connect(function()
-    if not isScanning then
-        task.spawn(scanGame)
-    end
-end)
-
-stopBtn.MouseButton1Click:Connect(function()
-    stopRequested = true
-end)
-
-hookAllBtn.MouseButton1Click:Connect(function()
-    hookAllMode = true
-    for _, v in ipairs(foundVulns) do
-        hookEvent(v)
-    end
-    notify("🎣 Перехват всех: " .. #foundVulns)
-end)
-
-filterBtn.MouseButton1Click:Connect(function()
-    onlyVulns = not onlyVulns
-    if onlyVulns then
-        filterBtn.BackgroundColor3 = Color3.fromRGB(60, 150, 90)
-        filterBtn.Text = "✅ Уязв."
-    else
-        filterBtn.BackgroundColor3 = Color3.fromRGB(100, 100, 120)
-        filterBtn.Text = "❌ Все"
-    end
     if not isScanning then
         task.spawn(scanGame)
     end
@@ -744,98 +775,133 @@ copyAllBtn.MouseButton1Click:Connect(function()
     end
     local lines = {}
     for i, v in ipairs(foundVulns) do
-        if i > MAX_ITEMS then break end
-        local mark = v.suspicious and "⚠️ " or ""
-        table.insert(lines, string.format("%s[%s] %s — %s", mark, v.class, v.name, v.path))
+        if i > 500 then break end
+        table.insert(lines, string.format("[%s] %s — %s", v.class, v.name, v.path))
     end
     copyToClipboard(table.concat(lines, "\n"))
     notify("📋 Скопировано: " .. #lines)
 end)
 
--- ==== Поиск ====
-local searchDebounce = false
-searchBox:GetPropertyChangedSignal("Text"):Connect(function()
-    if searchDebounce then return end
-    searchDebounce = true
-    task.wait(0.1)
-    local query = searchBox.Text:lower()
-    for _, row in ipairs(scroll:GetChildren()) do
-        if row:IsA("Frame") then
-            local nameLabel = row:FindFirstChildOfClass("TextLabel")
-            if nameLabel then
-                local matches = query == "" or nameLabel.Text:lower():find(query, 1, true)
-                row.Visible = matches
-            end
-        end
-    end
-    searchDebounce = false
+-- ==== Вкладки ====
+tabVulns.MouseButton1Click:Connect(function()
+    vulnContent.Visible = true
+    historyContent.Visible = false
+    bypassContent.Visible = false
+    tabVulns.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
+    tabHistory.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+    tabBypass.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
 end)
 
--- ==== Вызов из окна ====
-vwCallBtn.MouseButton1Click:Connect(function()
-    if not currentVuln then return end
+tabHistory.MouseButton1Click:Connect(function()
+    vulnContent.Visible = false
+    historyContent.Visible = true
+    bypassContent.Visible = false
+    tabVulns.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+    tabHistory.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
+    tabBypass.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+end)
 
-    local args = {}
-    local text = vwArgsBox.Text
-    if text and text ~= "" then
-        for part in text:gmatch("[^,]+") do
-            part = part:match("^%s*(.-)%s*$")
-            local num = tonumber(part)
-            if num then
-                table.insert(args, num)
-            elseif part == "true" then
-                table.insert(args, true)
-            elseif part == "false" then
-                table.insert(args, false)
-            else
-                table.insert(args, part)
-            end
+tabBypass.MouseButton1Click:Connect(function()
+    vulnContent.Visible = false
+    historyContent.Visible = false
+    bypassContent.Visible = true
+    tabVulns.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+    tabHistory.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
+    tabBypass.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
+end)
+
+-- ==== История ====
+local function addHistoryLine(text)
+    local l = Instance.new("TextLabel")
+    l.Size = UDim2.new(1, -4, 0, 18)
+    l.BackgroundTransparency = 1
+    l.Text = text
+    l.TextColor3 = Color3.fromRGB(180, 220, 180)
+    l.TextSize = 9
+    l.Font = Enum.Font.Code
+    l.TextXAlignment = Enum.TextXAlignment.Left
+    l.Parent = historyScroll
+end
+
+refreshHistoryBtn.MouseButton1Click:Connect(function()
+    for _, child in ipairs(historyScroll:GetChildren()) do
+        if child:IsA("TextLabel") then child:Destroy() end
+    end
+    addHistoryLine("📜 История скриптов (из логов экзекьютора)")
+    if getgenv and getgenv().ScriptHistory then
+        for i, s in ipairs(getgenv().ScriptHistory) do
+            addHistoryLine(i .. ". " .. tostring(s))
         end
+    else
+        addHistoryLine("История пуста. Запусти скрипт — он запишется.")
     end
+end)
 
-    local obj = currentVuln.obj
-    if not obj or not obj.Parent then
-        addVwLog("❌ Объект не существует", Color3.fromRGB(255, 120, 120))
-        return
-    end
+-- ==== Обходы ====
+local bypassList = {
+    { name = "Anti-AFK", code = "local v = Instance.new('VirtualUser')\nv.Parent = game.Players.LocalPlayer\nv:CaptureController()\nv:ClickButton2(Vector2.new())" },
+    { name = "Anti-Kick (hook)", code = "local oldKick = game.Players.LocalPlayer.Kick\ngame.Players.LocalPlayer.Kick = function() end" },
+    { name = "Disable Anti-Cheat (speed)", code = "local old = game.Players.LocalPlayer.Character.Humanoid.WalkSpeed\ngame.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100" },
+    { name = "Bypass Filter (chat)", code = "-- Используй TextService:FilterStringAsync для обхода" },
+    { name = "Bypass Tool Limit", code = "local bp = game.Players.LocalPlayer.Backpack\nfor _, t in ipairs(bp:GetChildren()) do if t:IsA('Tool') then t.Parent = game.Players.LocalPlayer.Character end end" },
+    { name = "Force Rejoin", code = "game:GetService('TeleportService'):Teleport(game.PlaceId)" },
+    { name = "Remove Anti-Cheat Scripts", code = "for _, s in ipairs(game:GetService('Workspace'):GetChildren()) do if s:IsA('Script') and s.Name:lower():find('anti') then s:Destroy() end end" },
+    { name = "Hook FireServer (all)", code = "for _, o in ipairs(game:GetDescendants()) do if o:IsA('RemoteEvent') then local old = o.FireServer; o.FireServer = function(self, ...) print(o.Name, ...) return old(self, ...) end end end" },
+    { name = "Bypass Cooldown", code = "-- Перехвати FireServer и вызывай чаще" },
+    { name = "Disable Sound", code = "game:GetService('SoundService').RespectFilteringEnabled = false" },
+}
 
-    local ok, err = pcall(function()
-        if obj.ClassName == "RemoteEvent" or obj.ClassName == "UnreliableRemoteEvent" then
-            obj:FireServer(table.unpack(args))
-        elseif obj.ClassName == "RemoteFunction" then
-            local result = obj:InvokeServer(table.unpack(args))
-            addVwLog("📥 Ответ: " .. tostring(result), Color3.fromRGB(120, 200, 255))
-        elseif obj.ClassName == "BindableEvent" then
-            obj:Fire(table.unpack(args))
-        elseif obj.ClassName == "BindableFunction" then
-            local result = obj:Invoke(table.unpack(args))
-            addVwLog("📥 Ответ: " .. tostring(result), Color3.fromRGB(120, 200, 255))
+for i, b in ipairs(bypassList) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -6, 0, 24)
+    btn.Position = UDim2.new(0, 3, 0, (i - 1) * 27)
+    btn.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+    btn.Text = "🛡️ " .. b.name
+    btn.TextColor3 = Color3.fromRGB(220, 220, 230)
+    btn.TextSize = 10
+    btn.Font = Enum.Font.Gotham
+    btn.BorderSizePixel = 0
+    btn.Parent = bypassScroll
+
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 4)
+    btnCorner.Parent = btn
+
+    btn.MouseButton1Click:Connect(function()
+        if setclipboard then
+            setclipboard(b.code)
+            notify("📋 " .. b.name)
         end
     end)
+end
+bypassScroll.CanvasSize = UDim2.new(0, 0, 0, #bypassList * 27)
 
-    if ok then
-        local argStr = ""
-        for i, v in ipairs(args) do
-            argStr = argStr .. tostring(v) .. (i < #args and ", " or "")
+-- ==== Вызов из окна ====
+vwExecBtn.MouseButton1Click:Connect(function()
+    local code = vwCode.Text
+    local fn, err = loadstring(code)
+    if fn then
+        local ok, runErr = pcall(fn)
+        if not ok then
+            vwInfo.Text = vwInfo.Text .. "\n❌ " .. tostring(runErr)
+        else
+            vwInfo.Text = vwInfo.Text .. "\n✅ Выполнено"
         end
-        addVwLog("▶ Вызвано: " .. argStr, Color3.fromRGB(180, 255, 180))
     else
-        addVwLog("❌ Ошибка: " .. tostring(err), Color3.fromRGB(255, 120, 120))
+        vwInfo.Text = vwInfo.Text .. "\n❌ " .. tostring(err)
     end
 end)
 
 vwHookBtn.MouseButton1Click:Connect(function()
     if currentVuln then
         hookEvent(currentVuln)
-        addVwLog("🎣 Перехват установлен", Color3.fromRGB(120, 255, 120))
+        vwInfo.Text = vwInfo.Text .. "\n🎣 Перехват установлен"
     end
 end)
 
-vwCopyBtn.MouseButton1Click:Connect(function()
-    if currentVuln then
-        copyToClipboard(currentVuln.path)
-        addVwLog("📋 Скопировано", Color3.fromRGB(180, 220, 180))
-    end
+vwCopyCodeBtn.MouseButton1Click:Connect(function()
+    copyToClipboard(vwCode.Text)
+    vwInfo.Text = vwInfo.Text .. "\n📋 Код скопирован"
 end)
 
 vwCloseBtn.MouseButton1Click:Connect(function()
@@ -843,41 +909,15 @@ vwCloseBtn.MouseButton1Click:Connect(function()
     currentVuln = nil
 end)
 
--- ==== Сворачивание ====
-local minimized = false
-minimizeBtn.MouseButton1Click:Connect(function()
-    minimized = not minimized
-    if minimized then
-        main.Size = UDim2.new(0, 400, 0, 30)
-        scroll.Visible = false
-        searchBox.Visible = false
-        scanBtn.Visible = false
-        stopBtn.Visible = false
-        hookAllBtn.Visible = false
-        filterBtn.Visible = false
-        copyAllBtn.Visible = false
-        counter.Visible = false
-        minimizeBtn.Text = "+"
-    else
-        main.Size = UDim2.new(0, 400, 0, 400)
-        scroll.Visible = true
-        searchBox.Visible = true
-        scanBtn.Visible = true
-        hookAllBtn.Visible = true
-        filterBtn.Visible = true
-        copyAllBtn.Visible = true
-        counter.Visible = true
-        minimizeBtn.Text = "—"
-    end
-end)
-
+-- ==== Закрытие ====
 closeBtn.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
 
+-- ==== Автосканирование ====
 task.spawn(function()
     task.wait(1)
     scanGame()
 end)
 
-print("Vuln Scanner v6 загружен")
+print("Vuln Scanner v8 компактный загружен")
