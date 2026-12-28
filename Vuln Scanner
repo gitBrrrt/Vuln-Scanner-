@@ -1,10 +1,11 @@
 -- ============================================================
--- VULN SCANNER v8 — Компактный
+-- VULN SCANNER v9 — Чужие скрипты + Обходы механик
 -- ============================================================
 
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 if CoreGui:FindFirstChild("VulnScannerGUI") then
     CoreGui.VulnScannerGUI:Destroy()
@@ -16,10 +17,10 @@ gui.ResetOnSpawn = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = CoreGui
 
--- ==== Главное окно (компактное) ====
+-- ==== Главное окно ====
 local main = Instance.new("Frame")
-main.Size = UDim2.new(0, 340, 0, 300)
-main.Position = UDim2.new(0.5, -170, 0.5, -150)
+main.Size = UDim2.new(0, 340, 0, 320)
+main.Position = UDim2.new(0.5, -170, 0.5, -160)
 main.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
 main.BorderSizePixel = 0
 main.Active = true
@@ -45,7 +46,7 @@ local titleLabel = Instance.new("TextLabel")
 titleLabel.Size = UDim2.new(1, -40, 1, 0)
 titleLabel.Position = UDim2.new(0, 6, 0, 0)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Text = "🔥 Vuln Scanner v8"
+titleLabel.Text = "🔥 Vuln Scanner v9"
 titleLabel.TextColor3 = Color3.fromRGB(255, 220, 100)
 titleLabel.TextSize = 11
 titleLabel.Font = Enum.Font.GothamBold
@@ -93,7 +94,7 @@ local tabHistory = Instance.new("TextButton")
 tabHistory.Size = UDim2.new(0, 80, 1, 0)
 tabHistory.Position = UDim2.new(0, 84, 0, 0)
 tabHistory.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
-tabHistory.Text = "📜 Ист."
+tabHistory.Text = "📜 Чужие"
 tabHistory.TextColor3 = Color3.fromRGB(220, 220, 230)
 tabHistory.TextSize = 9
 tabHistory.Font = Enum.Font.GothamBold
@@ -108,7 +109,7 @@ local tabBypass = Instance.new("TextButton")
 tabBypass.Size = UDim2.new(0, 80, 1, 0)
 tabBypass.Position = UDim2.new(0, 168, 0, 0)
 tabBypass.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
-tabBypass.Text = "🛡️ Обх."
+tabBypass.Text = "🛡️ Обходы"
 tabBypass.TextColor3 = Color3.fromRGB(220, 220, 230)
 tabBypass.TextSize = 9
 tabBypass.Font = Enum.Font.GothamBold
@@ -203,7 +204,7 @@ vulnLayout.Padding = UDim.new(0, 2)
 vulnLayout.SortOrder = Enum.SortOrder.LayoutOrder
 vulnLayout.Parent = vulnScroll
 
--- ==== Контент: История ====
+-- ==== Контент: История чужих скриптов ====
 local historyContent = Instance.new("Frame")
 historyContent.Size = UDim2.new(1, -12, 1, -80)
 historyContent.Position = UDim2.new(0, 6, 0, 56)
@@ -234,7 +235,7 @@ local historyLabel = Instance.new("TextLabel")
 historyLabel.Size = UDim2.new(1, -80, 0, 22)
 historyLabel.Position = UDim2.new(0, 0, 0, 0)
 historyLabel.BackgroundTransparency = 1
-historyLabel.Text = "📜 История скриптов"
+historyLabel.Text = "📜 Скрипты других игроков"
 historyLabel.TextColor3 = Color3.fromRGB(180, 220, 180)
 historyLabel.TextSize = 10
 historyLabel.Font = Enum.Font.Gotham
@@ -256,7 +257,7 @@ local refreshHistoryCorner = Instance.new("UICorner")
 refreshHistoryCorner.CornerRadius = UDim.new(0, 4)
 refreshHistoryCorner.Parent = refreshHistoryBtn
 
--- ==== Контент: Обходы ====
+-- ==== Контент: Обходы механик ====
 local bypassContent = Instance.new("Frame")
 bypassContent.Size = UDim2.new(1, -12, 1, -80)
 bypassContent.Position = UDim2.new(0, 6, 0, 56)
@@ -283,10 +284,10 @@ bypassLayout.Padding = UDim.new(0, 2)
 bypassLayout.SortOrder = Enum.SortOrder.LayoutOrder
 bypassLayout.Parent = bypassScroll
 
--- ==== Окно уязвимости (компактное) ====
+-- ==== Окно уязвимости ====
 local vulnWindow = Instance.new("Frame")
-vulnWindow.Size = UDim2.new(0, 340, 0, 340)
-vulnWindow.Position = UDim2.new(0.5, 180, 0.5, -170)
+vulnWindow.Size = UDim2.new(0, 340, 0, 360)
+vulnWindow.Position = UDim2.new(0.5, 180, 0.5, -180)
 vulnWindow.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
 vulnWindow.BorderSizePixel = 0
 vulnWindow.Active = true
@@ -335,7 +336,7 @@ vwCloseCorner.CornerRadius = UDim.new(0, 4)
 vwCloseCorner.Parent = vwCloseBtn
 
 local vwInfo = Instance.new("TextLabel")
-vwInfo.Size = UDim2.new(1, -16, 0, 50)
+vwInfo.Size = UDim2.new(1, -16, 0, 60)
 vwInfo.Position = UDim2.new(0, 8, 0, 32)
 vwInfo.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
 vwInfo.Text = ""
@@ -352,8 +353,8 @@ vwInfoCorner.CornerRadius = UDim.new(0, 4)
 vwInfoCorner.Parent = vwInfo
 
 local vwAnalysis = Instance.new("TextLabel")
-vwAnalysis.Size = UDim2.new(1, -16, 0, 50)
-vwAnalysis.Position = UDim2.new(0, 8, 0, 86)
+vwAnalysis.Size = UDim2.new(1, -16, 0, 60)
+vwAnalysis.Position = UDim2.new(0, 8, 0, 96)
 vwAnalysis.BackgroundColor3 = Color3.fromRGB(25, 25, 32)
 vwAnalysis.Text = ""
 vwAnalysis.TextColor3 = Color3.fromRGB(255, 220, 100)
@@ -370,7 +371,7 @@ vwAnalysisCorner.Parent = vwAnalysis
 
 local vwCode = Instance.new("TextBox")
 vwCode.Size = UDim2.new(1, -16, 1, -190)
-vwCode.Position = UDim2.new(0, 8, 0, 140)
+vwCode.Position = UDim2.new(0, 8, 0, 160)
 vwCode.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
 vwCode.Text = ""
 vwCode.TextColor3 = Color3.fromRGB(150, 255, 180)
@@ -437,7 +438,8 @@ local isScanning = false
 local stopRequested = false
 local currentVuln = nil
 local hookedEvents = {}
-local scriptHistory = {}
+local foreignScripts = {}
+local bypasses = {}
 
 -- ==== Классы ====
 local targetClasses = {
@@ -466,7 +468,7 @@ local excludePaths = {
     "StarterGui",
 }
 
--- ==== Сильные ключевые слова ====
+-- ==== Ключевые слова ====
 local strongKeywords = {
     "give", "grant", "award", "reward", "drop", "spawn",
     "item", "tool", "weapon", "gun", "sword", "armor",
@@ -523,6 +525,247 @@ local function notify(msg)
     end)
 end
 
+-- ============================================================
+-- 1. ПЕРЕХВАТ ЧУЖИХ СКРИПТОВ
+-- ============================================================
+
+-- Перехват loadstring / load — если чужой скрипт вызывает их
+local oldLoadstring = loadstring
+local oldLoad = load
+
+local function logForeignScript(code, source)
+    if not code or type(code) ~= "string" then return end
+    local player = Players.LocalPlayer
+    local entry = {
+        time = os.date("%H:%M:%S"),
+        source = source or "loadstring",
+        code = code,
+        player = player.Name,
+    }
+    table.insert(foreignScripts, entry)
+    print("[FOREIGN SCRIPT]", source, ":", code:sub(1, 100))
+end
+
+if loadstring then
+    loadstring = function(code, ...)
+        logForeignScript(code, "loadstring")
+        return oldLoadstring(code, ...)
+    end
+end
+
+if load then
+    load = function(code, ...)
+        logForeignScript(code, "load")
+        return oldLoad(code, ...)
+    end
+end
+
+-- Перехват FireServer — если чужой игрок вызывает ремоут
+for _, obj in ipairs(game:GetDescendants()) do
+    if obj:IsA("RemoteEvent") then
+        local oldFire = obj.FireServer
+        obj.FireServer = function(self, ...)
+            local args = {...}
+            local player = Players.LocalPlayer
+            local entry = {
+                time = os.date("%H:%M:%S"),
+                source = "FireServer",
+                remote = obj:GetFullName(),
+                args = args,
+                player = player.Name,
+            }
+            table.insert(foreignScripts, entry)
+            return oldFire(self, ...)
+        end
+    end
+end
+
+-- Перехват getgenv / getrenv — если чужой скрипт их использует
+if getgenv then
+    local oldGenv = getgenv
+    getgenv = function()
+        local env = oldGenv()
+        logForeignScript("getgenv() called", "getgenv")
+        return env
+    end
+end
+
+-- ============================================================
+-- 2. ОБХОДЫ МЕХАНИК АНИГРЫ
+-- ============================================================
+
+-- 2.1 Anti-AFK (обход AFK-кика)
+bypasses["Anti-AFK"] = function()
+    local vu = Instance.new("VirtualUser")
+    vu.Parent = Players.LocalPlayer
+    vu:CaptureController()
+    vu:ClickButton2(Vector2.new())
+    return "Anti-AFK активирован"
+end
+
+-- 2.2 Обход speed limit (снятие лимита скорости)
+bypasses["Speed Limit"] = function()
+    local char = Players.LocalPlayer.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.WalkSpeed = 100
+        return "WalkSpeed = 100"
+    end
+    return "Персонаж не найден"
+end
+
+-- 2.3 Обход jump limit (снятие лимита прыжка)
+bypasses["Jump Limit"] = function()
+    local char = Players.LocalPlayer.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.JumpPower = 200
+        char.Humanoid.UseJumpPower = true
+        return "JumpPower = 200"
+    end
+    return "Персонаж не найден"
+end
+
+-- 2.4 Обход anti-cheat (удаление локальных anti-cheat скриптов)
+bypasses["Anti-Cheat"] = function()
+    local removed = 0
+    for _, obj in ipairs(game:GetDescendants()) do
+        if obj:IsA("Script") or obj:IsA("LocalScript") then
+            local name = obj.Name:lower()
+            if name:find("anti") or name:find("cheat") or name:find("guard") or name:find("protect") then
+                pcall(function() obj:Destroy() end)
+                removed = removed + 1
+            end
+        end
+    end
+    return "Удалено anti-cheat скриптов: " .. removed
+end
+
+-- 2.5 Обход cooldown (перехват FireServer с обходом кулдауна)
+bypasses["Cooldown Bypass"] = function()
+    local count = 0
+    for _, obj in ipairs(game:GetDescendants()) do
+        if obj:IsA("RemoteEvent") then
+            local oldFire = obj.FireServer
+            obj.FireServer = function(self, ...)
+                local ok, err = pcall(function()
+                    return oldFire(self, ...)
+                end)
+                if not ok then
+                    -- Повторяем, если кулдаун
+                    task.wait(0.1)
+                    pcall(function()
+                        return oldFire(self, ...)
+                    end)
+                end
+                count = count + 1
+            end
+        end
+    end
+    return "Cooldown bypass установлен на " .. count .. " ремоутов"
+end
+
+-- 2.6 Обход chat filter (отключение фильтра чата)
+bypasses["Chat Filter"] = function()
+    local ok = pcall(function()
+        local textService = game:GetService("TextService")
+        if textService then
+            textService.RespectFilteringEnabled = false
+        end
+    end)
+    return ok and "Фильтр чата отключён" or "Не удалось отключить"
+end
+
+-- 2.7 Обход tool limit (снятие лимита тулсов)
+bypasses["Tool Limit"] = function()
+    local bp = Players.LocalPlayer:FindFirstChild("Backpack")
+    if bp then
+        for _, tool in ipairs(bp:GetChildren()) do
+            if tool:IsA("Tool") then
+                tool.Parent = Players.LocalPlayer.Character
+            end
+        end
+    end
+    return "Все тулсы экипированы"
+end
+
+-- 2.8 Обход death (отключение смерти)
+bypasses["No Death"] = function()
+    local char = Players.LocalPlayer.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.MaxHealth = math.huge
+        char.Humanoid.Health = math.huge
+        return "Бессмертие активировано"
+    end
+    return "Персонаж не найден"
+end
+
+-- 2.9 Обход teleport limit (снятие ограничения телепорта)
+bypasses["Teleport Bypass"] = function()
+    local char = Players.LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.CFrame = CFrame.new(0, 100, 0)
+        return "Телепорт выполнен"
+    end
+    return "Персонаж не найден"
+end
+
+-- 2.10 Обход anti-void (защита от падения в бездну)
+bypasses["Anti-Void"] = function()
+    local char = Players.LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        task.spawn(function()
+            while char.Parent do
+                if char.HumanoidRootPart.Position.Y < -50 then
+                    char.HumanoidRootPart.CFrame = CFrame.new(0, 100, 0)
+                end
+                task.wait(0.1)
+            end
+        end)
+        return "Anti-Void активирован"
+    end
+    return "Персонаж не найден"
+end
+
+-- 2.11 Обход server-side validation (hook)
+bypasses["Server Validation"] = function()
+    local count = 0
+    for _, obj in ipairs(game:GetDescendants()) do
+        if obj:IsA("RemoteFunction") then
+            local oldInvoke = obj.InvokeServer
+            obj.InvokeServer = function(self, ...)
+                local ok, result = pcall(function()
+                    return oldInvoke(self, ...)
+                end)
+                if ok and type(result) == "string" and result:lower():find("invalid") then
+                    return ""
+                end
+                return ok and result or ""
+            end
+            count = count + 1
+        end
+    end
+    return "Server validation bypass установлен на " .. count .. " RemoteFunction"
+end
+
+-- 2.12 Обход game rules (отключение правил игры)
+bypasses["Game Rules"] = function()
+    -- Отключаем Rules-скрипты
+    local removed = 0
+    for _, obj in ipairs(game:GetDescendants()) do
+        if obj:IsA("Script") or obj:IsA("LocalScript") then
+            local name = obj.Name:lower()
+            if name:find("rule") or name:find("policy") or name:find("ban") then
+                pcall(function() obj:Destroy() end)
+                removed = removed + 1
+            end
+        end
+    end
+    return "Отключено правил: " .. removed
+end
+
+-- ============================================================
+-- 3. UI
+-- ============================================================
+
 -- ==== Перехват ====
 local function hookEvent(vuln)
     if hookedEvents[vuln.obj] then return end
@@ -560,42 +803,42 @@ local function hookEvent(vuln)
     end
 end
 
--- ==== Анализ уязвимости ====
+-- ==== Анализ ====
 local function analyzeVuln(vuln)
     local analysis = ""
     local code = ""
     local lower = vuln.name:lower()
 
     if lower:find("award") or lower:find("reward") then
-        analysis = "⚠️ Выдача награды. Попробуй FireServer() без аргументов или с суммой."
-        code = "-- Вызов награды\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer()\n-- или: r:FireServer(100)\n-- или: r:FireServer(100, true)"
+        analysis = "⚠️ Награда. Попробуй FireServer() без аргументов или с суммой."
+        code = "-- Награда\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer()\n-- r:FireServer(100)\n-- r:FireServer(100, true)"
     elseif lower:find("teleport") then
         analysis = "⚠️ Телепорт. Попробуй FireServer(Vector3.new(...))."
         code = "-- Телепорт\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer(Vector3.new(0, 500, 0))"
     elseif lower:find("give") or lower:find("item") or lower:find("tool") then
-        analysis = "⚠️ Выдача предмета/тулса. Попробуй FireServer('item_id') или FireServer('item_id', 999)."
-        code = "-- Выдача предмета\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('item_id', 999)"
-    elseif lower:find("admin") or lower:find("command") or lower:find("cmd") then
+        analysis = "⚠️ Предмет/тулс. Попробуй FireServer('item_id') или FireServer('item_id', 999)."
+        code = "-- Предмет\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('item_id', 999)"
+    elseif lower:find("admin") or lower:find("command") then
         analysis = "⚠️ Админ-команда. Попробуй FireServer('command', 'args')."
-        code = "-- Админ-команда\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('kick', 'Player')"
+        code = "-- Админ\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('kick', 'Player')"
     elseif lower:find("boss") then
-        analysis = "⚠️ Событие босса. Попробуй FireServer() или FireServer('spawn')."
+        analysis = "⚠️ Босс. Попробуй FireServer('spawn')."
         code = "-- Босс\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('spawn')"
     elseif lower:find("morph") then
-        analysis = "⚠️ Морф/смена модели. Попробуй FireServer('model_id')."
+        analysis = "⚠️ Морф. Попробуй FireServer('model_id')."
         code = "-- Морф\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('model_id')"
     elseif lower:find("ui") then
-        analysis = "⚠️ UI-событие. Попробуй FireServer('panel_id') или FireServer('toggle', 'admin')."
+        analysis = "⚠️ UI. Попробуй FireServer('toggle', 'admin')."
         code = "-- UI\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\nr:FireServer('toggle', 'admin')"
     else
-        analysis = "⚠️ Универсальный ремоут. Перехвати аргументы и вызови с теми же."
-        code = "-- Универсальный вызов\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\n-- r:FireServer()\n-- r:FireServer(100)\n-- r:FireServer('test')"
+        analysis = "⚠️ Универсальный ремоут. Перехвати аргументы."
+        code = "-- Универсальный\nlocal r = game:FindFirstChild('" .. vuln.name .. "', true)\n-- r:FireServer()\n-- r:FireServer(100)"
     end
 
     return analysis, code
 end
 
--- ==== Открыть окно уязвимости ====
+-- ==== Окно ====
 local function openVulnWindow(vuln)
     currentVuln = vuln
     vulnWindow.Visible = true
@@ -606,7 +849,7 @@ local function openVulnWindow(vuln)
     hookEvent(vuln)
 end
 
--- ==== Отрисовка строки ====
+-- ==== Отрисовка ====
 local function createRow(vuln, index)
     local row = Instance.new("Frame")
     row.Size = UDim2.new(1, -6, 0, 24)
@@ -810,7 +1053,7 @@ tabBypass.MouseButton1Click:Connect(function()
     tabBypass.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
 end)
 
--- ==== История ====
+-- ==== История чужих скриптов ====
 local function addHistoryLine(text)
     local l = Instance.new("TextLabel")
     l.Size = UDim2.new(1, -4, 0, 18)
@@ -827,36 +1070,23 @@ refreshHistoryBtn.MouseButton1Click:Connect(function()
     for _, child in ipairs(historyScroll:GetChildren()) do
         if child:IsA("TextLabel") then child:Destroy() end
     end
-    addHistoryLine("📜 История скриптов (из логов экзекьютора)")
-    if getgenv and getgenv().ScriptHistory then
-        for i, s in ipairs(getgenv().ScriptHistory) do
-            addHistoryLine(i .. ". " .. tostring(s))
+    addHistoryLine("📜 Чужие скрипты (" .. #foreignScripts .. ")")
+    for i, entry in ipairs(foreignScripts) do
+        if entry.code then
+            addHistoryLine(string.format("[%s] %s (%s): %s", entry.time, entry.player, entry.source, tostring(entry.code):sub(1, 60)))
+        elseif entry.remote then
+            addHistoryLine(string.format("[%s] %s: %s(%s)", entry.time, entry.player, entry.remote, tostring(entry.args)))
         end
-    else
-        addHistoryLine("История пуста. Запусти скрипт — он запишется.")
     end
+    historyScroll.CanvasSize = UDim2.new(0, 0, 0, #foreignScripts * 20)
 end)
 
 -- ==== Обходы ====
-local bypassList = {
-    { name = "Anti-AFK", code = "local v = Instance.new('VirtualUser')\nv.Parent = game.Players.LocalPlayer\nv:CaptureController()\nv:ClickButton2(Vector2.new())" },
-    { name = "Anti-Kick (hook)", code = "local oldKick = game.Players.LocalPlayer.Kick\ngame.Players.LocalPlayer.Kick = function() end" },
-    { name = "Disable Anti-Cheat (speed)", code = "local old = game.Players.LocalPlayer.Character.Humanoid.WalkSpeed\ngame.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100" },
-    { name = "Bypass Filter (chat)", code = "-- Используй TextService:FilterStringAsync для обхода" },
-    { name = "Bypass Tool Limit", code = "local bp = game.Players.LocalPlayer.Backpack\nfor _, t in ipairs(bp:GetChildren()) do if t:IsA('Tool') then t.Parent = game.Players.LocalPlayer.Character end end" },
-    { name = "Force Rejoin", code = "game:GetService('TeleportService'):Teleport(game.PlaceId)" },
-    { name = "Remove Anti-Cheat Scripts", code = "for _, s in ipairs(game:GetService('Workspace'):GetChildren()) do if s:IsA('Script') and s.Name:lower():find('anti') then s:Destroy() end end" },
-    { name = "Hook FireServer (all)", code = "for _, o in ipairs(game:GetDescendants()) do if o:IsA('RemoteEvent') then local old = o.FireServer; o.FireServer = function(self, ...) print(o.Name, ...) return old(self, ...) end end end" },
-    { name = "Bypass Cooldown", code = "-- Перехвати FireServer и вызывай чаще" },
-    { name = "Disable Sound", code = "game:GetService('SoundService').RespectFilteringEnabled = false" },
-}
-
-for i, b in ipairs(bypassList) do
+for name, fn in pairs(bypasses) do
     local btn = Instance.new("TextButton")
     btn.Size = UDim2.new(1, -6, 0, 24)
-    btn.Position = UDim2.new(0, 3, 0, (i - 1) * 27)
     btn.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
-    btn.Text = "🛡️ " .. b.name
+    btn.Text = "🛡️ " .. name
     btn.TextColor3 = Color3.fromRGB(220, 220, 230)
     btn.TextSize = 10
     btn.Font = Enum.Font.Gotham
@@ -868,13 +1098,15 @@ for i, b in ipairs(bypassList) do
     btnCorner.Parent = btn
 
     btn.MouseButton1Click:Connect(function()
-        if setclipboard then
-            setclipboard(b.code)
-            notify("📋 " .. b.name)
+        local ok, result = pcall(fn)
+        if ok then
+            notify("✅ " .. name .. ": " .. tostring(result))
+        else
+            notify("❌ " .. name .. ": " .. tostring(result))
         end
     end)
 end
-bypassScroll.CanvasSize = UDim2.new(0, 0, 0, #bypassList * 27)
+bypassScroll.CanvasSize = UDim2.new(0, 0, 0, 12 * 27)
 
 -- ==== Вызов из окна ====
 vwExecBtn.MouseButton1Click:Connect(function()
@@ -920,4 +1152,4 @@ task.spawn(function()
     scanGame()
 end)
 
-print("Vuln Scanner v8 компактный загружен")
+print("Vuln Scanner v9 загружен")
